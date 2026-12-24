@@ -92,13 +92,19 @@ python -m venv .venv
 # Windows: .venv\Scripts\activate     macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 python run_pipeline.py          # download -> clean -> DuckDB -> dbt build + tests -> analysis -> exports
-python -m pytest -q             # 12 tests (2 of them need the pipeline to have run)
-streamlit run dashboard/app.py  # dashboard on http://localhost:8501
+python -m pytest -q             # 13 tests (3 of them need the pipeline to have run)
+streamlit run dashboard/app.py  # dashboard on http://localhost:8501 (run it from the repo root)
 python docs/build_pdf.py        # rebuild the explanation PDF
 ```
 
 The download step fetches the CSVs from Olist's public GitHub repository, so no account is needed.
 If you prefer the Kaggle copy, download and unzip it, then run `python run_pipeline.py --from-dir path/to/folder`.
+
+## The dashboard
+
+KPI cards with animated sparklines, a sales trend with the 3-month forecast, product, customer (RFM and
+cohorts) and delivery tabs, filters by month and state. It has a light and a dark theme: open the menu at
+the top right, then **Settings > Theme**. Charts are interactive (hover for exact values).
 
 ## Deploy the dashboard (free)
 

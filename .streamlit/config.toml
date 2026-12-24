@@ -1,0 +1,32 @@
+# Streamlit reads this file from the folder you start it in, so run the app from the
+# repository root:  streamlit run dashboard/app.py
+# Light and dark themes are both defined: switch with the menu (top right) > Settings > Theme.
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+font = "sans-serif"
+baseRadius = "0.75rem"
+showWidgetBorder = true
+chartCategoricalColors = ["#4F6BFF", "#FF8A4C", "#22C3A6", "#B061FF", "#FFC145", "#FF5C8A", "#5AC8FA", "#9AA5B1"]
+
+[theme.light]
+primaryColor = "#4F6BFF"
+backgroundColor = "#F5F7FC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1A2233"
+borderColor = "#E1E6F0"
+
+[theme.light.sidebar]
+backgroundColor = "#FFFFFF"
+
+[theme.dark]
+primaryColor = "#7C8CFF"
+backgroundColor = "#0B1020"
+secondaryBackgroundColor = "#151C2F"
+textColor = "#E7EBF5"
+borderColor = "#26304A"
+
+[theme.dark.sidebar]
+backgroundColor = "#10172A"

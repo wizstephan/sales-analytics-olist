@@ -265,8 +265,9 @@ def build():
             "that effect reliably, so I report it as a caveat instead of guessing a number."),
           p("5. Dashboards", H1),
           p("<b>Streamlit (online).</b> dashboard/app.py reads small Parquet files committed to the repo, so it runs for "
-            "free on Streamlit Community Cloud. Filters: month range and customer state. Tabs: sales trend with "
-            "forecast, products, customers (RFM treemap and cohort heatmap), delivery and reviews."),
+            "free on Streamlit Community Cloud. It has KPI cards with animated sparklines, light and dark themes, "
+            "filters for month range and customer state, and four tabs: sales trend with forecast, products, "
+            "customers (RFM treemap and cohort heatmap), delivery and reviews."),
           p("<b>Power BI (desktop).</b> powerbi/POWERBI_GUIDE.md rebuilds the same dashboard from the exported star schema: "
             "Power Query type fixes, relationships, a marked date table, 34 DAX measures (time intelligence such as "
             "YoY, MoM, YTD and a 3-month moving average, repeat customer rate, late delivery rate, category rank) and "
