@@ -92,7 +92,7 @@ python -m venv .venv
 # Windows: .venv\Scripts\activate     macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 python run_pipeline.py          # download -> clean -> DuckDB -> dbt build + tests -> analysis -> exports
-python -m pytest -q             # 13 tests (3 of them need the pipeline to have run)
+python -m pytest -q             # 14 tests (3 of them need the pipeline to have run)
 streamlit run dashboard/app.py  # dashboard on http://localhost:8501 (run it from the repo root)
 python docs/build_pdf.py        # rebuild the explanation PDF
 ```

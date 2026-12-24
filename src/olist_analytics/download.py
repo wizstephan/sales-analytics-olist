@@ -9,10 +9,29 @@ from __future__ import annotations
 
 import argparse
 import shutil
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
 from .config import OLIST_BASE_URL, RAW_DIR, RAW_FILES
+
+
+def _fetch(url: str, target: Path, attempts: int = 5) -> None:
+    """Download one file, retrying with a growing pause if GitHub is briefly busy (e.g. HTTP 503)."""
+    tmp = target.with_suffix(".part")
+    for attempt in range(1, attempts + 1):
+        try:
+            with urllib.request.urlopen(url, timeout=120) as response, open(tmp, "wb") as out:
+                shutil.copyfileobj(response, out)
+            tmp.replace(target)
+            return
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
+            if attempt == attempts:
+                raise
+            wait = 5 * attempt
+            print(f"    {error}; retrying in {wait}s ({attempt}/{attempts - 1})")
+            time.sleep(wait)
 
 
 def download(from_dir: Path | None = None, force: bool = False) -> None:
@@ -29,12 +48,8 @@ def download(from_dir: Path | None = None, force: bool = False) -> None:
             shutil.copyfile(source, target)
             print(f"  copied {file_name}")
         else:
-            url = f"{OLIST_BASE_URL}/{file_name}"
             print(f"  downloading {file_name} ...")
-            tmp = target.with_suffix(".part")
-            with urllib.request.urlopen(url, timeout=120) as response, open(tmp, "wb") as out:
-                shutil.copyfileobj(response, out)
-            tmp.replace(target)
+            _fetch(f"{OLIST_BASE_URL}/{file_name}", target)
 
 
 def main() -> None:

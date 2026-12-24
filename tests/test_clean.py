@@ -56,3 +56,24 @@ def test_category_translation_adds_missing_categories_once():
     out = clean.clean_category_translation(raw)
     assert out["product_category_name"].is_unique
     assert "portateis_cozinha_e_preparadores_de_alimentos" in set(out["product_category_name"])
+
+
+def test_download_retries_when_the_server_is_busy(tmp_path, monkeypatch):
+    import io
+    import urllib.error
+
+    from olist_analytics import download
+
+    calls = {"n": 0}
+
+    def fake_urlopen(url, timeout):
+        calls["n"] += 1
+        if calls["n"] < 3:
+            raise urllib.error.HTTPError(url, 503, "Backend.max_conn reached", {}, None)
+        return io.BytesIO(b"a,b\n1,2\n")
+
+    monkeypatch.setattr(download.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(download.time, "sleep", lambda s: None)
+    target = tmp_path / "x.csv"
+    download._fetch("https://example.invalid/x.csv", target)
+    assert target.read_bytes() == b"a,b\n1,2\n" and calls["n"] == 3
