@@ -1,0 +1,29 @@
+name: olist_analytics
+version: "1.0.0"
+config-version: 2
+profile: olist_analytics
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # orders with these statuses never turned into a sale
+  invalid_statuses: ["canceled", "unavailable"]
+  # first and last full months with real activity (2016 and Sep-Oct 2018 are almost empty)
+  analysis_start: "2017-01-01"
+  analysis_end: "2018-08-31"
+
+models:
+  olist_analytics:
+    staging:
+      +materialized: view
+      +schema: staging
+    marts:
+      +materialized: table
+      +schema: marts
+
+flags:
+  send_anonymous_usage_stats: false

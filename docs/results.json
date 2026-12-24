@@ -1,0 +1,277 @@
+{
+  "analysis_window": [
+    "2017-01-01",
+    "2018-08-31"
+  ],
+  "kpis": {
+    "orders": 97910.0,
+    "customers": 94707.0,
+    "gmv": 15688396.64,
+    "product_revenue": 13449529.68,
+    "avg_order_value": 160.2328,
+    "avg_review": 4.1173,
+    "late_rate": 0.0679,
+    "avg_delivery_days": 12.4768,
+    "repeat_customer_rate": 0.0304,
+    "repeat_revenue_share": 0.0565,
+    "gmv_growth_jan_aug_2018_vs_2017": 1.4043
+  },
+  "best_month": {
+    "month": "2017-11-01 00:00:00",
+    "gmv": "1173387.01",
+    "orders": "7423"
+  },
+  "delivery_vs_reviews": [
+    {
+      "delivery": "On time",
+      "orders": 89182,
+      "avg_review": 4.29,
+      "pct_bad_reviews": 9.2
+    },
+    {
+      "delivery": "Late",
+      "orders": 6378,
+      "avg_review": 2.27,
+      "pct_bad_reviews": 62.4
+    }
+  ],
+  "top_categories": [
+    {
+      "category": "health_beauty",
+      "orders": 8757,
+      "product_revenue": 1251146.0,
+      "avg_review": 4.15
+    },
+    {
+      "category": "watches_gifts",
+      "orders": 5599,
+      "product_revenue": 1194825.0,
+      "avg_review": 4.03
+    },
+    {
+      "category": "bed_bath_table",
+      "orders": 9394,
+      "product_revenue": 1035485.0,
+      "avg_review": 3.9
+    },
+    {
+      "category": "sports_leisure",
+      "orders": 7656,
+      "product_revenue": 977729.0,
+      "avg_review": 4.12
+    },
+    {
+      "category": "computers_accessories",
+      "orders": 6636,
+      "product_revenue": 902923.0,
+      "avg_review": 3.95
+    },
+    {
+      "category": "furniture_decor",
+      "orders": 6373,
+      "product_revenue": 721584.0,
+      "avg_review": 3.92
+    },
+    {
+      "category": "housewares",
+      "orders": 5838,
+      "product_revenue": 625539.0,
+      "avg_review": 4.07
+    },
+    {
+      "category": "cool_stuff",
+      "orders": 3609,
+      "product_revenue": 619724.0,
+      "avg_review": 4.16
+    },
+    {
+      "category": "auto",
+      "orders": 3863,
+      "product_revenue": 585177.0,
+      "avg_review": 4.08
+    },
+    {
+      "category": "garden_tools",
+      "orders": 3500,
+      "product_revenue": 479650.0,
+      "avg_review": 4.06
+    }
+  ],
+  "top_states": [
+    {
+      "state": "SP",
+      "orders": 41022,
+      "gmv": 5865243.0,
+      "avg_delivery_days": 8.7,
+      "late_pct": 4.5
+    },
+    {
+      "state": "RJ",
+      "orders": 12655,
+      "gmv": 2105784.0,
+      "avg_delivery_days": 15.2,
+      "late_pct": 12.1
+    },
+    {
+      "state": "MG",
+      "orders": 11457,
+      "gmv": 1838112.0,
+      "avg_delivery_days": 11.9,
+      "late_pct": 4.6
+    },
+    {
+      "state": "RS",
+      "orders": 5396,
+      "gmv": 873897.0,
+      "avg_delivery_days": 15.2,
+      "late_pct": 6.1
+    },
+    {
+      "state": "PR",
+      "orders": 4963,
+      "gmv": 791844.0,
+      "avg_delivery_days": 11.9,
+      "late_pct": 4.1
+    }
+  ],
+  "sp_share_of_gmv": 0.3739,
+  "payment_mix": [
+    {
+      "payment_type": "credit_card",
+      "orders": 73891,
+      "pct_orders": 75.5,
+      "avg_installments": 3.6
+    },
+    {
+      "payment_type": "boleto",
+      "orders": 19479,
+      "pct_orders": 19.9,
+      "avg_installments": 1.0
+    },
+    {
+      "payment_type": "voucher",
+      "orders": 3028,
+      "pct_orders": 3.1,
+      "avg_installments": 1.1
+    },
+    {
+      "payment_type": "debit_card",
+      "orders": 1512,
+      "pct_orders": 1.5,
+      "avg_installments": 1.0
+    }
+  ],
+  "rfm_segments": [
+    {
+      "segment": "Hibernating",
+      "customers": 22969,
+      "pct_customers": 24.2,
+      "avg_recency_days": 399.0,
+      "avg_orders": 1.0,
+      "avg_spend": 73.0,
+      "pct_revenue": 10.6
+    },
+    {
+      "segment": "Recent first-timers",
+      "customers": 22114,
+      "pct_customers": 23.3,
+      "avg_recency_days": 93.0,
+      "avg_orders": 1.0,
+      "avg_spend": 73.0,
+      "pct_revenue": 10.3
+    },
+    {
+      "segment": "Big spenders at risk",
+      "customers": 21055,
+      "pct_customers": 22.2,
+      "avg_recency_days": 339.0,
+      "avg_orders": 1.0,
+      "avg_spend": 300.0,
+      "pct_revenue": 40.1
+    },
+    {
+      "segment": "New big spenders",
+      "customers": 14646,
+      "pct_customers": 15.4,
+      "avg_recency_days": 95.0,
+      "avg_orders": 1.0,
+      "avg_spend": 303.0,
+      "pct_revenue": 28.2
+    },
+    {
+      "segment": "Needs attention",
+      "customers": 11319,
+      "pct_customers": 11.9,
+      "avg_recency_days": 223.0,
+      "avg_orders": 1.0,
+      "avg_spend": 72.0,
+      "pct_revenue": 5.2
+    },
+    {
+      "segment": "Loyal, slipping away",
+      "customers": 1651,
+      "pct_customers": 1.7,
+      "avg_recency_days": 324.0,
+      "avg_orders": 2.08,
+      "avg_spend": 299.0,
+      "pct_revenue": 3.1
+    },
+    {
+      "segment": "Champions",
+      "customers": 1236,
+      "pct_customers": 1.3,
+      "avg_recency_days": 92.0,
+      "avg_orders": 2.16,
+      "avg_spend": 322.0,
+      "pct_revenue": 2.5
+    }
+  ],
+  "cohort_avg_retention": {
+    "M+1": 0.0048,
+    "M+2": 0.0033,
+    "M+3": 0.0025,
+    "M+4": 0.0029,
+    "M+5": 0.0023,
+    "M+6": 0.0026
+  },
+  "forecast_backtest": [
+    {
+      "model": "3-month moving average",
+      "mape_pct": 10.21,
+      "worst_window_mape_pct": 14.78
+    },
+    {
+      "model": "Naive (last month)",
+      "mape_pct": 11.23,
+      "worst_window_mape_pct": 19.67
+    },
+    {
+      "model": "Damped Holt trend",
+      "mape_pct": 14.4,
+      "worst_window_mape_pct": 29.27
+    }
+  ],
+  "forecast": [
+    {
+      "month": "2018-09",
+      "forecast": 1019154.32,
+      "lower_80": 869368.68,
+      "upper_80": 1168939.97,
+      "model": "3-month moving average"
+    },
+    {
+      "month": "2018-10",
+      "forecast": 1019154.32,
+      "lower_80": 807325.44,
+      "upper_80": 1230983.21,
+      "model": "3-month moving average"
+    },
+    {
+      "month": "2018-11",
+      "forecast": 1019154.32,
+      "lower_80": 759717.98,
+      "upper_80": 1278590.67,
+      "model": "3-month moving average"
+    }
+  ]
+}

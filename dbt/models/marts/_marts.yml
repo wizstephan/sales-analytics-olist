@@ -1,0 +1,73 @@
+version: 2
+models:
+  - name: fct_orders
+    description: One row per order. Money in Brazilian reais (BRL). is_valid_sale excludes canceled and unavailable orders.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: customer_unique_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_customers'), field: customer_unique_id}
+      - name: purchase_date
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_date'), field: date_day}
+      - name: order_value
+        data_tests: [not_null, non_negative]
+      - name: review_score
+        description: 1 to 5 stars; empty when the customer left no review.
+  - name: fct_order_items
+    description: One row per product line in an order.
+    columns:
+      - name: order_item_key
+        data_tests: [unique, not_null]
+      - name: product_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_products'), field: product_id}
+      - name: seller_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_sellers'), field: seller_id}
+  - name: dim_customers
+    description: One row per real customer (customer_unique_id).
+    columns:
+      - name: customer_unique_id
+        data_tests: [unique, not_null]
+  - name: dim_products
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+  - name: dim_sellers
+    columns:
+      - name: seller_id
+        data_tests: [unique, not_null]
+  - name: dim_date
+    columns:
+      - name: date_day
+        data_tests: [unique, not_null]
+  - name: mart_monthly_sales
+    columns:
+      - name: month
+        data_tests: [unique, not_null]
+  - name: mart_customer_rfm
+    columns:
+      - name: customer_unique_id
+        data_tests: [unique, not_null]
+      - name: segment
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [Champions, "Loyal, slipping away", New big spenders, Recent first-timers, Big spenders at risk, Hibernating, Needs attention]
+  - name: mart_cohort_retention
+    data_tests:
+      - dbt_unique_combination:
+          arguments:
+            columns: [cohort_month, month_number]
+    columns:
+      - name: retention_rate
+        data_tests: [not_null, non_negative]

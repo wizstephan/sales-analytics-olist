@@ -1,0 +1,8 @@
+olist_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      # run_pipeline.py sets DUCKDB_PATH to an absolute path; the default works from the repo root
+      path: "{{ env_var('DUCKDB_PATH', 'data/olist.duckdb') }}"
+      threads: 4

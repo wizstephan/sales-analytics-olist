@@ -1,0 +1,136 @@
+// =====================================================================
+// Olist sales dashboard - every DAX measure, ready to paste.
+// Create an empty table called _Measures (Home > Enter data > Load),
+// then for each block: Modeling > New measure, paste, press Enter.
+// "Valid" orders exclude canceled and unavailable ones (is_valid_sale = TRUE).
+// =====================================================================
+
+// ---------- 1. Core sales ----------
+Sales (GMV) =
+CALCULATE ( SUM ( fct_orders[order_value] ), fct_orders[is_valid_sale] = TRUE () )
+
+Product Revenue =
+CALCULATE ( SUM ( fct_orders[product_revenue] ), fct_orders[is_valid_sale] = TRUE () )
+
+Freight Revenue =
+CALCULATE ( SUM ( fct_orders[freight_revenue] ), fct_orders[is_valid_sale] = TRUE () )
+
+Orders =
+CALCULATE ( COUNTROWS ( fct_orders ), fct_orders[is_valid_sale] = TRUE () )
+
+Average Order Value =
+DIVIDE ( [Sales (GMV)], [Orders] )
+
+Items per Order =
+DIVIDE (
+    CALCULATE ( SUM ( fct_orders[items_count] ), fct_orders[is_valid_sale] = TRUE () ),
+    [Orders]
+)
+
+// ---------- 2. Customers ----------
+Customers =
+CALCULATE ( DISTINCTCOUNT ( fct_orders[customer_unique_id] ), fct_orders[is_valid_sale] = TRUE () )
+
+New Customers =
+CALCULATE (
+    DISTINCTCOUNT ( fct_orders[customer_unique_id] ),
+    fct_orders[is_valid_sale] = TRUE (),
+    fct_orders[customer_order_number] = 1
+)
+
+Returning Customers =
+CALCULATE (
+    DISTINCTCOUNT ( fct_orders[customer_unique_id] ),
+    fct_orders[is_valid_sale] = TRUE (),
+    fct_orders[customer_order_number] > 1
+)
+
+// share of customers in the current selection who placed 2+ orders in that selection
+Repeat Customer Rate =
+VAR RepeatBuyers =
+    COUNTROWS (
+        FILTER ( VALUES ( fct_orders[customer_unique_id] ), CALCULATE ( [Orders] ) > 1 )
+    )
+RETURN
+    DIVIDE ( RepeatBuyers, [Customers] )
+
+Revenue per Customer =
+DIVIDE ( [Sales (GMV)], [Customers] )
+
+// ---------- 3. Delivery and satisfaction ----------
+Average Review =
+CALCULATE ( AVERAGE ( fct_orders[review_score] ), fct_orders[is_valid_sale] = TRUE () )
+
+% Bad Reviews =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( fct_orders ), fct_orders[is_valid_sale] = TRUE (), fct_orders[review_score] <= 2 ),
+    CALCULATE ( COUNTROWS ( fct_orders ), fct_orders[is_valid_sale] = TRUE (), NOT ISBLANK ( fct_orders[review_score] ) )
+)
+
+Late Delivery Rate =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( fct_orders ), fct_orders[is_valid_sale] = TRUE (), fct_orders[is_late] = TRUE () ),
+    CALCULATE ( COUNTROWS ( fct_orders ), fct_orders[is_valid_sale] = TRUE (), NOT ISBLANK ( fct_orders[is_late] ) )
+)
+
+Average Delivery Days =
+CALCULATE ( AVERAGE ( fct_orders[delivery_days] ), fct_orders[is_valid_sale] = TRUE () )
+
+// ---------- 4. Time intelligence (needs dim_date marked as date table) ----------
+Sales Previous Month =
+CALCULATE ( [Sales (GMV)], DATEADD ( dim_date[date_day], -1, MONTH ) )
+
+Sales MoM % =
+DIVIDE ( [Sales (GMV)] - [Sales Previous Month], [Sales Previous Month] )
+
+Sales Previous Year =
+CALCULATE ( [Sales (GMV)], SAMEPERIODLASTYEAR ( dim_date[date_day] ) )
+
+Sales YoY % =
+DIVIDE ( [Sales (GMV)] - [Sales Previous Year], [Sales Previous Year] )
+
+Sales YTD =
+TOTALYTD ( [Sales (GMV)], dim_date[date_day] )
+
+// average of the last 3 months: the same idea as the Python forecast model
+Sales 3M Moving Average =
+DIVIDE (
+    CALCULATE ( [Sales (GMV)], DATESINPERIOD ( dim_date[date_day], MAX ( dim_date[date_day] ), -3, MONTH ) ),
+    3
+)
+
+// ---------- 5. Products and sellers (item-level fact) ----------
+Item Revenue =
+CALCULATE ( SUM ( fct_order_items[price] ), fct_order_items[is_valid_sale] = TRUE () )
+
+Items Sold =
+CALCULATE ( COUNTROWS ( fct_order_items ), fct_order_items[is_valid_sale] = TRUE () )
+
+Active Sellers =
+CALCULATE ( DISTINCTCOUNT ( fct_order_items[seller_id] ), fct_order_items[is_valid_sale] = TRUE () )
+
+Category Rank =
+RANKX ( ALL ( dim_products[category] ), [Item Revenue], , DESC, DENSE )
+
+Category Share % =
+DIVIDE ( [Item Revenue], CALCULATE ( [Item Revenue], ALL ( dim_products[category] ) ) )
+
+// ---------- 6. RFM segments (segment column merged into dim_customers) ----------
+Segment Customers =
+COUNTROWS ( dim_customers )
+
+Segment Revenue Share % =
+DIVIDE ( SUM ( dim_customers[lifetime_value] ), CALCULATE ( SUM ( dim_customers[lifetime_value] ), ALL ( dim_customers[segment] ) ) )
+
+// ---------- 7. Cohorts ----------
+Retention % =
+AVERAGE ( mart_cohort_retention[retention_rate] )
+
+// ---------- 8. Forecast ----------
+Forecast Sales = SUM ( forecast[forecast] )
+Forecast Low 80 = SUM ( forecast[lower_80] )
+Forecast High 80 = SUM ( forecast[upper_80] )
+
+// ---------- 9. Labels ----------
+Selected Period =
+"From " & FORMAT ( MIN ( dim_date[date_day] ), "mmm yyyy" ) & " to " & FORMAT ( MAX ( dim_date[date_day] ), "mmm yyyy" )
